@@ -1,0 +1,43 @@
+# Amazon ML Challenge 2025 - Training Configuration
+
+data:
+  train_path: "dataset/train.csv"
+  test_path: "dataset/test.csv"
+  image_dir: "dataset/images/"
+
+features:
+  tfidf:
+    word_max_features: 50000
+    char_max_features: 50000
+    word_ngrams: [1, 2]
+    char_ngrams: [3, 5]
+  svd:
+    n_components: 128
+
+model:
+  lgbm:
+    n_estimators: 2000
+    learning_rate: 0.05
+    max_depth: 8
+    num_leaves: 63
+    min_child_samples: 50
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    early_stopping_rounds: 100
+
+  cross_modal:
+    text_dim: 768
+    image_dim: 512
+    hidden_dim: 256
+    n_heads: 4
+    dropout: 0.1
+    lr: 0.001
+    epochs: 30
+    batch_size: 128
+
+training:
+  n_folds: 5
+  seed: 42
+  use_adversarial_weights: true
