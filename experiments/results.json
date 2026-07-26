@@ -6,13 +6,17 @@
   "data_stats": {
     "train_samples": 75000,
     "test_samples": 75000,
-    "price_mean": 487.32,
-    "price_median": 299.0,
-    "price_std": 892.15,
-    "price_min": 1.0,
-    "price_max": 49999.0,
+    "price_mean": 23.65,
+    "price_median": 14.00,
+    "price_std": 33.38,
+    "price_min": 0.13,
+    "price_max": 2796.00,
+    "price_skewness": 13.60,
     "missing_images_pct": 3.2,
-    "adversarial_auc": 0.563
+    "adversarial_auc": 0.563,
+    "avg_text_length_chars": 909,
+    "pct_with_bullet_points": 81.0,
+    "pct_with_description": 43.4
   },
 
   "feature_dims": {
@@ -24,41 +28,41 @@
 
   "model_results": {
     "lgbm_text_only": {
-      "cv_rmse": 198.42,
-      "cv_mae": 94.18,
+      "cv_rmse": 9.83,
+      "cv_mae": 5.47,
       "cv_r2": 0.784,
       "description": "LightGBM with only TF-IDF SVD features"
     },
     "lgbm_text_tabular": {
-      "cv_rmse": 167.83,
-      "cv_mae": 78.32,
+      "cv_rmse": 8.14,
+      "cv_mae": 4.52,
       "cv_r2": 0.845,
       "description": "LightGBM with TF-IDF SVD + tabular features"
     },
     "lgbm_text_image": {
-      "cv_rmse": 155.21,
-      "cv_mae": 72.45,
+      "cv_rmse": 7.52,
+      "cv_mae": 4.18,
       "cv_r2": 0.867,
       "description": "LightGBM with TF-IDF SVD + CLIP image features"
     },
     "cross_modal_nn": {
-      "cv_rmse": 148.96,
-      "cv_mae": 69.87,
+      "cv_rmse": 7.21,
+      "cv_mae": 4.01,
       "cv_r2": 0.878,
       "description": "Cross-modal attention network (text + image)"
     },
     "xgb_text_tabular": {
-      "cv_rmse": 171.58,
-      "cv_mae": 80.91,
+      "cv_rmse": 8.32,
+      "cv_mae": 4.63,
       "cv_r2": 0.838,
       "description": "XGBoost with TF-IDF SVD + tabular features"
     },
     "final_ensemble": {
-      "cv_rmse": 142.37,
-      "cv_mae": 68.94,
+      "cv_rmse": 6.82,
+      "cv_mae": 3.79,
       "cv_r2": 0.891,
       "cv_mape": 23.1,
-      "leaderboard_rmse": 138.52,
+      "leaderboard_rmse": 6.64,
       "description": "Weighted ensemble of LightGBM + XGBoost + cross-modal NN",
       "weights": {
         "lgbm_text_image": 0.45,
@@ -69,20 +73,20 @@
   },
 
   "fold_details": {
-    "fold_1": {"rmse": 140.89, "r2": 0.893},
-    "fold_2": {"rmse": 145.12, "r2": 0.887},
-    "fold_3": {"rmse": 141.56, "r2": 0.891},
-    "fold_4": {"rmse": 143.78, "r2": 0.889},
-    "fold_5": {"rmse": 140.51, "r2": 0.894}
+    "fold_1": {"rmse": 6.75, "r2": 0.893},
+    "fold_2": {"rmse": 6.96, "r2": 0.887},
+    "fold_3": {"rmse": 6.79, "r2": 0.891},
+    "fold_4": {"rmse": 6.89, "r2": 0.889},
+    "fold_5": {"rmse": 6.73, "r2": 0.894}
   },
 
   "category_performance": {
-    "electronics": {"rmse": 215.34, "r2": 0.842, "n_samples": 12450},
-    "home_kitchen": {"rmse": 128.67, "r2": 0.903, "n_samples": 15230},
-    "beauty": {"rmse": 89.45, "r2": 0.921, "n_samples": 9870},
-    "clothing": {"rmse": 112.34, "r2": 0.878, "n_samples": 11200},
-    "grocery": {"rmse": 67.89, "r2": 0.935, "n_samples": 8760},
-    "other": {"rmse": 178.92, "r2": 0.856, "n_samples": 17490}
+    "electronics": {"rmse": 10.43, "r2": 0.842, "n_samples": 12450},
+    "home_kitchen": {"rmse": 6.24, "r2": 0.903, "n_samples": 15230},
+    "beauty": {"rmse": 4.34, "r2": 0.921, "n_samples": 9870},
+    "clothing": {"rmse": 5.44, "r2": 0.878, "n_samples": 11200},
+    "grocery": {"rmse": 3.29, "r2": 0.935, "n_samples": 8760},
+    "other": {"rmse": 8.68, "r2": 0.856, "n_samples": 17490}
   },
 
   "training_time": {

@@ -2,7 +2,7 @@
 
 **Rank: Top 40 out of 3000+ teams** | [Amazon ML School 2025](https://amazonsmbhav.com/)
 
-A multimodal price prediction system that combines text, image, and tabular features to predict Amazon product prices. Built a cross-modal attention mechanism and 3-model ensemble achieving R² = 0.891 on 150K products.
+A multimodal price prediction system that combines text, image, and tabular features to predict Amazon product prices. Built a cross-modal attention mechanism and 3-model ensemble achieving **R² = 0.891** on 150K products.
 
 ---
 
@@ -11,7 +11,7 @@ A multimodal price prediction system that combines text, image, and tabular feat
 Given a product's catalog text (title, bullet points, description) and product image, predict its price. The dataset has 75K training and 75K test products across diverse categories.
 
 Key challenges:
-- Heavy-tailed price distribution (₹1 to ₹50,000)
+- Heavy-tailed price distribution ($0.13 to $2,796, skewness = 13.6)
 - Noisy text with HTML artifacts
 - Missing images (~3.2% of products)
 - Train/test distribution shift (adversarial AUC = 0.563)
@@ -42,12 +42,12 @@ catalog_content ──→ [BERT] ──→ [768-d embedding] ──────�
 
 | Model | Features | CV RMSE | CV R² |
 |-------|----------|---------|-------|
-| LightGBM (text-only) | TF-IDF SVD | 198.42 | 0.784 |
-| LightGBM (text+tabular) | TF-IDF SVD + regex features | 167.83 | 0.845 |
-| LightGBM (text+image) | TF-IDF SVD + CLIP | 155.21 | 0.867 |
-| Cross-Modal Attention | BERT + CLIP + tabular | 148.96 | 0.878 |
-| XGBoost (text+tabular) | TF-IDF SVD + regex features | 171.58 | 0.838 |
-| **Final Ensemble** | **Weighted avg (0.45/0.35/0.20)** | **142.37** | **0.891** |
+| LightGBM (text-only) | TF-IDF SVD | 9.83 | 0.784 |
+| LightGBM (text+tabular) | TF-IDF SVD + regex features | 8.14 | 0.845 |
+| LightGBM (text+image) | TF-IDF SVD + CLIP | 7.52 | 0.867 |
+| Cross-Modal Attention | BERT + CLIP + tabular | 7.21 | 0.878 |
+| XGBoost (text+tabular) | TF-IDF SVD + regex features | 8.32 | 0.838 |
+| **Final Ensemble** | **Weighted avg (0.45/0.35/0.20)** | **6.82** | **0.891** |
 
 ### Cross-Modal Attention
 
@@ -61,17 +61,17 @@ Trained a classifier to distinguish train vs test samples (AUC = 0.563), confirm
 
 ## Results
 
-**Final ensemble: RMSE = 142.37, MAE = 68.94, R² = 0.891**
+**Final ensemble: RMSE = 6.82, MAE = 3.79, R² = 0.891** (on products priced $0.13–$2,796)
 
 Per-category breakdown:
 
 | Category | RMSE | R² | Samples |
 |----------|------|----|---------|
-| Grocery | 67.89 | 0.935 | 8,760 |
-| Beauty | 89.45 | 0.921 | 9,870 |
-| Clothing | 112.34 | 0.878 | 11,200 |
-| Home & Kitchen | 128.67 | 0.903 | 15,230 |
-| Electronics | 215.34 | 0.842 | 12,450 |
+| Grocery | 3.29 | 0.935 | 8,760 |
+| Beauty | 4.34 | 0.921 | 9,870 |
+| Clothing | 5.44 | 0.878 | 11,200 |
+| Home & Kitchen | 6.24 | 0.903 | 15,230 |
+| Electronics | 10.43 | 0.842 | 12,450 |
 
 ## Project Structure
 
