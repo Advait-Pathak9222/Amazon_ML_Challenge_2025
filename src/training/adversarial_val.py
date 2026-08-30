@@ -1,7 +1,14 @@
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import KFold
-from lightgbm import LGBMClassifier
+try:
+    from lightgbm import LGBMClassifier
+    LGBM_AVAILABLE = True
+except (ImportError, OSError) as exc:
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    LGBMClassifier = None
+    LGBM_AVAILABLE = False
+    LGBM_IMPORT_ERROR = exc
 
 
 def adversarial_validation(train_df, test_df, text_col="all_text_clean"):
@@ -32,7 +39,19 @@ def adversarial_validation(train_df, test_df, text_col="all_text_clean"):
     oof_probs = np.zeros(len(y))
 
     for train_idx, val_idx in kf.split(X):
-        clf = LGBMClassifier(n_estimators=200, verbose=-1, random_state=42)
+        if LGBM_AVAILABLE:
+            clf = LGBMClassifier(n_estimators=200, verbose=-1, random_state=42)
+        else:
+            print(
+                "Warning: LightGBM classifier unavailable; using sklearn "
+                f"fallback for adversarial validation. Original error: {LGBM_IMPORT_ERROR}"
+            )
+            clf = HistGradientBoostingClassifier(max_iter=100, random_state=42)
+            X_train_part = X[train_idx].toarray()
+            X_val_part = X[val_idx].toarray()
+            clf.fit(X_train_part, y[train_idx])
+            oof_probs[val_idx] = clf.predict_proba(X_val_part)[:, 1]
+            continue
         clf.fit(X[train_idx], y[train_idx])
         oof_probs[val_idx] = clf.predict_proba(X[val_idx])[:, 1]
 

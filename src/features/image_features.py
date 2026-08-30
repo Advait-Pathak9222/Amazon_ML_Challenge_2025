@@ -10,14 +10,23 @@ try:
     import torch
     import clip
     CLIP_AVAILABLE = True
-except ImportError:
+    CLIP_IMPORT_ERROR = None
+except ImportError as exc:
     CLIP_AVAILABLE = False
-    print("Warning: CLIP not available, will use dummy image features")
+    CLIP_IMPORT_ERROR = exc
+_CLIP_WARNING_SHOWN = False
 
 
 def load_clip_model(device="cpu"):
     """Load CLIP ViT-B/32 model"""
     if not CLIP_AVAILABLE:
+        global _CLIP_WARNING_SHOWN
+        if not _CLIP_WARNING_SHOWN:
+            print(
+                "Warning: CLIP is unavailable, using zero image embeddings. "
+                f"Original error: {CLIP_IMPORT_ERROR}"
+            )
+            _CLIP_WARNING_SHOWN = True
         return None, None
 
     model, preprocess = clip.load("ViT-B/32", device=device)
@@ -58,6 +67,8 @@ def extract_image_features_batch(image_links, batch_size=32, device="cpu"):
     Falls back to zeros if image download fails.
     """
     model, preprocess = load_clip_model(device)
+    if model is None:
+        return np.zeros((len(image_links), 512))
 
     all_embeddings = []
     total = len(image_links)

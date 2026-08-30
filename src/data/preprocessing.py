@@ -4,15 +4,38 @@ import re
 from pathlib import Path
 
 
-DATASET_FOLDER = Path("dataset/")
+DATASET_FOLDER = Path("Data/")
+
+
+def _read_table(path):
+    """Read CSV or Excel files using the first sheet by default."""
+    suffix = path.suffix.lower()
+    if suffix == ".csv":
+        return pd.read_csv(path)
+    if suffix in {".xlsx", ".xls"}:
+        return pd.read_excel(path)
+    raise ValueError(f"Unsupported data file type: {path}")
+
+
+def _find_split_file(folder, split):
+    for suffix in (".csv", ".xlsx", ".xls"):
+        candidate = folder / f"{split}{suffix}"
+        if candidate.exists():
+            return candidate
+    raise FileNotFoundError(
+        f"Could not find {split}.csv, {split}.xlsx, or {split}.xls in {folder}"
+    )
 
 
 def load_data(data_dir=None):
-    """Load train and test CSVs"""
+    """Load train and test files from CSV or Excel."""
     folder = Path(data_dir) if data_dir else DATASET_FOLDER
 
-    train = pd.read_csv(folder / "train.csv")
-    test = pd.read_csv(folder / "test.csv")
+    train_path = _find_split_file(folder, "train")
+    test_path = _find_split_file(folder, "test")
+
+    train = _read_table(train_path)
+    test = _read_table(test_path)
 
     print(f"Train: {train.shape[0]} rows, {train.shape[1]} cols")
     print(f"Test:  {test.shape[0]} rows, {test.shape[1]} cols")

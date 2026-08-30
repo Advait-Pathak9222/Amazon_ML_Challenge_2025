@@ -1,9 +1,9 @@
 # Amazon ML Challenge 2025 - Training Configuration
 
 data:
-  train_path: "dataset/train.csv"
-  test_path: "dataset/test.csv"
-  image_dir: "dataset/images/"
+  train_path: "Data/train.xlsx"
+  test_path: "Data/test.xlsx"
+  image_dir: "Data/images/"
 
 features:
   tfidf:
