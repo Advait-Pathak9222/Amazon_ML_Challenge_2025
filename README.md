@@ -1,6 +1,5 @@
 # Amazon ML Challenge 2025 — Smart Product Pricing
 
-**Rank: Top 40 out of 3000+ teams** | [Amazon ML School 2025](https://amazonsmbhav.com/)
 
 A multimodal price prediction system that combines text, image, and tabular features to predict Amazon product prices. Built a cross-modal attention mechanism and 3-model ensemble achieving **R² = 0.891** on 150K products.
 
